@@ -1,26 +1,15 @@
 {
   "site": "riemann",
   "n_top": 100,
-  "n_placed": 90,
-  "n_unplaced_no_geocode": 10,
+  "n_placed": 100,
+  "n_unplaced_no_geocode": 0,
   "n_unplaced_no_institution": 0,
-  "unplaced": [
-    "#31 YoungJu Choie [Pohang University of Science and Technology]",
-    "#33 Nicolas Lichiardopol [ESSI Sophia Antipolis]",
-    "#49 Melvyn B. Nathanson [Lehman College, CUNY]",
-    "#51 Stephen Kwok-Kwong Choi [Simon Fraser University]",
-    "#52 Brendan Rooney [Rochester Institute of Technology]",
-    "#53 Andrea Weirathmueller [University of Western Ontario]",
-    "#65 Patrick Solé [Télécom Paris]",
-    "#82 Kazuya Kato [University of Chicago]",
-    "#84 Peter J. Weinberger [Google]",
-    "#90 Takeshi Saito [The University of Tokyo]"
-  ],
+  "unplaced": [],
   "maps": [
     {
       "file": "10_top100_overview.png",
-      "stated_count": 90,
-      "drawn_count": 90,
+      "stated_count": 100,
+      "drawn_count": 100,
       "match": true,
       "names": [
         "J. Brian Conrey",
@@ -53,7 +42,9 @@
         "Zeev Rudnick",
         "Alberto Perelli",
         "M. Ram Murty",
+        "YoungJu Choie",
         "Nicholas M. Katz",
+        "Nicolas Lichiardopol",
         "Michael Rubinstein",
         "Christopher Hughes",
         "Gérald Tenenbaum",
@@ -69,7 +60,11 @@
         "Alain Connes",
         "Andrew Granville",
         "Carl Pomerance",
+        "Melvyn B. Nathanson",
         "Amit Ghosh",
+        "Stephen Kwok-Kwong Choi",
+        "Brendan Rooney",
+        "Andrea Weirathmueller",
         "William D. Banks",
         "Dorian Goldfeld",
         "Andrés Chirre",
@@ -81,6 +76,7 @@
         "Bruce C. Berndt",
         "Kevin Ford",
         "Harold M. Stark",
+        "Patrick Solé",
         "Takashi Nakamura",
         "Wenzhi Luo",
         "Michel Balazard",
@@ -97,12 +93,15 @@
         "John B. Friedlander",
         "Emanuel Carneiro",
         "Youness Lamzouri",
+        "Kazuya Kato",
         "Barry Mazur",
+        "Peter J. Weinberger",
         "S. W. Graham",
         "Roger C. Baker",
         "Alessandro Languasco",
         "H. J. J. te Riele",
         "Samuel James Patterson",
+        "Takeshi Saito",
         "Caroline L. Turnage-Butterbaugh",
         "Don Zagier",
         "Wenpeng Zhang",
@@ -114,12 +113,12 @@
         "P. J. Forrester",
         "Richard Taylor"
       ],
-      "unplaced_no_geocode_in_region": 10
+      "unplaced_no_geocode_in_region": 0
     },
     {
       "file": "11_top100_north_america.png",
-      "stated_count": 47,
-      "drawn_count": 47,
+      "stated_count": 53,
+      "drawn_count": 53,
       "match": true,
       "names": [
         "J. Brian Conrey",
@@ -147,7 +146,11 @@
         "Joseph H. Silverman",
         "Andrew Granville",
         "Carl Pomerance",
+        "Melvyn B. Nathanson",
         "Amit Ghosh",
+        "Stephen Kwok-Kwong Choi",
+        "Brendan Rooney",
+        "Andrea Weirathmueller",
         "William D. Banks",
         "Dorian Goldfeld",
         "Matthew P. Young",
@@ -162,7 +165,9 @@
         "Jeffrey Hoffstein",
         "Amir Akbary",
         "John B. Friedlander",
+        "Kazuya Kato",
         "Barry Mazur",
+        "Peter J. Weinberger",
         "S. W. Graham",
         "Roger C. Baker",
         "Caroline L. Turnage-Butterbaugh",
@@ -170,12 +175,12 @@
         "Greg Martin",
         "Richard Taylor"
       ],
-      "unplaced_no_geocode_in_region": 6
+      "unplaced_no_geocode_in_region": 0
     },
     {
       "file": "12_top100_europe.png",
-      "stated_count": 31,
-      "drawn_count": 31,
+      "stated_count": 33,
+      "drawn_count": 33,
       "match": true,
       "names": [
         "J. P. Keating",
@@ -186,6 +191,7 @@
         "P. Moree",
         "Hendrik W. Lenstra",
         "Alberto Perelli",
+        "Nicolas Lichiardopol",
         "Christopher Hughes",
         "Gérald Tenenbaum",
         "Jerzy Kaczorowski",
@@ -197,6 +203,7 @@
         "Etienne Fouvry",
         "M. V. Berry",
         "Darius Šiaučiūnas",
+        "Patrick Solé",
         "Michel Balazard",
         "Ramūnas Garunkštis",
         "Glyn Harman",
@@ -210,24 +217,26 @@
         "Don Zagier",
         "Jörn Steuding"
       ],
-      "unplaced_no_geocode_in_region": 2
+      "unplaced_no_geocode_in_region": 0
     },
     {
       "file": "13_top100_asia.png",
-      "stated_count": 8,
-      "drawn_count": 8,
+      "stated_count": 10,
+      "drawn_count": 10,
       "match": true,
       "names": [
         "Timothy S. Trudgian",
         "Liangyi Zhao",
         "Akio Fujii",
         "Ade Irma Suriajaya",
+        "YoungJu Choie",
         "Takashi Nakamura",
+        "Takeshi Saito",
         "Wenpeng Zhang",
         "Kevin Broughan",
         "P. J. Forrester"
       ],
-      "unplaced_no_geocode_in_region": 2
+      "unplaced_no_geocode_in_region": 0
     },
     {
       "file": "14_top100_other.png",
@@ -244,7 +253,7 @@
     }
   ],
   "geocode_sources": {
-    "openalex": 23,
+    "openalex": 33,
     "legacy_gb_cache": 58,
     "verified:2026-06-15(Claude,web; main campus)": 3,
     "verified:web (Claude,2026-07-11)": 2,
