@@ -110,75 +110,45 @@
 <h1>Methodology</h1>
 <p class="subtitle">How the rankings are built</p>
 
-<p>This page documents how the Top 100 list is constructed, what's in the data, and what's deliberately out. The Riemann-hypothesis ranking combines <strong>four ranked sources</strong>. Three measure research <em>activity</em>, the papers a person writes on the topic: arXiv, OpenAlex and zbMATH Open. The fourth measures <em>influence</em>: how often the Riemann hypothesis literature itself cites a person. The same four sources are used on the sister abc conjecture site.</p>
+<p>This page documents how the Top 100 list is constructed, what's in the data, and what's deliberately out.</p>
 
 <h2>Data sources</h2>
 
 <table>
-<thead><tr><th>Source</th><th>What it gives</th><th>Limitations</th></tr></thead>
+<thead><tr><th title="The data source">Source</th><th title="What the pipeline takes from it">What it gives</th><th title="Known coverage gaps and biases">Limitations</th></tr></thead>
 <tbody>
-<tr><td><strong>arXiv</strong> (math.NT)</td><td>Preprint-level: titles, abstracts, authors, dates, co-author graph</td><td>Biased toward people who post preprints. Senior figures who publish only in journals are undercounted.</td></tr>
-<tr><td><strong>OpenAlex</strong></td><td>Author-level: paper count, citations, affiliations, country</td><td>Concept tagging is noisy in math; surname-only matching can misidentify. The phrase <code>random matrix</code> pulls in wireless and signal-processing engineers, so it is excluded from the OpenAlex queries.</td></tr>
-<tr><td><strong>zbMATH Open</strong></td><td>Curated math review database; canonical author codes; editor-assigned MSC classification (we use the two Riemann-hypothesis-core classes)</td><td>Coverage of older non-Western mathematicians is the best of the three sources; the REST API is gated behind a one-time Terms-of-Use acceptance. This layer is being folded into the ranking.</td></tr>
-<tr><td><strong>Citation influence</strong>, built from OpenAlex and zbMATH</td><td>Influence: how many works in the Riemann hypothesis literature cite a person</td><td>Many works carry no machine-readable reference list; heavily cited textbooks lift their authors.</td></tr>
+<tr><td><strong>arXiv</strong> (math.NT, math.CO)</td><td>Preprint-level: titles, abstracts, authors, dates, co-author graph</td><td>Biased toward people who post preprints. Senior figures who publish only in journals are undercounted.</td></tr>
+<tr><td><strong>OpenAlex</strong></td><td>Author-level: paper count, citations, affiliations, country</td><td>Concept tagging is noisy in math; surname-only matching can misidentify.</td></tr>
+<tr><td><strong>zbMATH Open</strong></td><td>Curated math review database using MSC classes 11M26, 11M50</td><td>Coverage of older non-Western mathematicians is the best of the three sources.</td></tr>
+<tr><td><strong>Math Genealogy Project</strong></td><td>Advisor-student trees</td><td>Dissertation-era affiliations only; gaps for some non-Western mathematicians.</td></tr>
+<tr><td><strong>Citation influence</strong>, built from OpenAlex and zbMATH</td><td>How many works in the literature on this problem cite a researcher, by reference or by name</td><td>Many works carry no machine-readable reference list.</td></tr>
 </tbody>
 </table>
 
 <h2>The citation-influence source</h2>
 
-<p>Counting a person's own papers measures output, and it cannot see a senior figure whose few papers everyone else builds on. The fourth source counts influence instead. The <strong>Riemann hypothesis literature</strong> is every work in OpenAlex or zbMATH Open whose title, abstract or review says "Riemann hypothesis": 21,172 works in the September 2026 build. A person's influence is the number of those works that cite them, counting each work once per person, by a linked reference to a paper they wrote, by an unlinked reference identified from the author names in the reference text, or by naming them as the source of a result, as in "Montgomery's pair correlation conjecture".</p>
-
-<p>Self-citations never count. To keep out crank proof announcements, a citing work counts only if zbMATH reviewed it, someone has cited it, or it carries a reference list. A person needs at least 3 citing works to be ranked on this source. This source is why senior figures such as Montgomery, Iwaniec, Odlyzko, Sarnak and Bombieri now rank near the researchers most active today.</p>
+<p>The Top 100 combines four ranked sources. arXiv, OpenAlex and zbMATH Open measure research activity, the papers a researcher writes on the topic. The fourth measures influence: the number of works in the literature on Riemann hypothesis adjacent problems that cite a researcher, counting each work once, by a linked reference, by an unlinked reference identified from the author names, or by naming them as the source of a result. Self-citations never count, a citing work counts only if zbMATH reviewed it, someone cited it, or it carries a reference list, and a researcher needs at least 3 citing works. The four ranks enter the same weighted order statistic, 70/20/10 on the best three. The same source is used on the sister Riemann hypothesis, abc conjecture and Goldbach sites.</p>
 
 <h2>Pipeline</h2>
 
-<p class="callout"><strong>Title-weighting.</strong> A paper can mention the Riemann hypothesis without being about it, for example a paper that cites it in its introduction as a famous open problem. To separate genuine work from passing mentions, the arXiv and OpenAlex pipelines weight a keyword match by where it appears: a match in the paper <em>title</em> counts at full weight, and a match only in the <em>abstract</em> counts at half (a factor of 0.5). zbMATH is not title-weighted, because its documents are classified by human editors, so the subject class itself is the relevance signal.</p>
-
 <ol>
-<li><strong>arXiv pull</strong>: 15 search terms (Riemann hypothesis, Riemann zeta function, Dirichlet L-functions, critical line, critical strip, pair correlation, zero-density, zeros of the zeta function, nontrivial zeros, Selberg class, Mertens function, moments of the zeta function, Lindelof, Beurling-Nyman, and random matrix) restricted to the math.NT category. Each paper's contribution to an author is title-weighted as above. A co-authorship graph is built and eigenvector centrality is the second factor in an arXiv composite of <code>0.60 * pr(weighted papers) + 0.40 * pr(eigen)</code>. Authors with at least 3 topical papers qualify.</li>
-
-<li><strong>OpenAlex pull</strong>: 14 phrase queries (the arXiv terms minus <code>random matrix</code>, which without a category guard floods the results with wireless and random-matrix-theory engineers), with an author cap of 10 per work to remove physics megapapers. Works and their citations are title-weighted as above. Composite: <code>0.60 * pr(weighted works) + 0.40 * pr(weighted citations)</code>. Result: 137 qualifying authors. Because the Riemann hypothesis is so strongly an arXiv-preprint field, OpenAlex overlaps with only a handful of the top-ranked researchers directly; the others are carried by their arXiv signal.</li>
-
-<li><strong>zbMATH pull</strong>: documents tagged with either of the two Riemann-hypothesis-core MSC classes, 11M26 (zeros of zeta and L-functions and the Riemann hypothesis) or 11M50 (relations of the zeta function with random matrices and physics). The editor-assigned MSC classes correct a systematic gap in the other sources: pre-1995 number theorists and specialists who publish in journals with sparse arXiv presence. This pull is in progress and is being folded into the merged ranking.</li>
-
-<li><strong>Merge and scoring</strong>: the rankings are surname-deduplicated and joined. Each researcher first gets an <strong>activity score</strong> from the three activity sources, arXiv, OpenAlex and zbMATH Open: their three ranks are sorted and weighted <code>0.70</code> on the best, <code>0.20</code> on the middle and <code>0.10</code> on the worst, and the <code>0.70</code> weight only ever lands on a measured rank. Their <strong>influence rank</strong> comes from the citation-influence source and counts only when at least 10 works in the literature cite them; with fewer, or none, it is set to one place below the lowest measured influence rank, never estimated from neighbours, and the Top 100 table shows that placeholder in [square brackets]. The final score is the <strong>geometric mean</strong> of the two, the square root of influence rank times activity score, and lower is better. A researcher needs both to finish near the top. The previous merge sorted all four ranks together and kept the best three, so the three activity sources could outvote the single influence source and a heavily cited founder lost to a prolific author; the geometric mean gives influence and activity equal say.</li>
-
-<li><strong>On-topic floor</strong>: a researcher is eligible for the top of the list with at least one paper of their own whose title is about the Riemann hypothesis or the zeros of zeta and L-functions, judged by the site's core vocabulary, or with at least 5 works citing them whose own titles are about the Riemann hypothesis or the zeros of zeta and L-functions. Everyone eligible is listed ahead of everyone who is not. The floor removes nobody; it only orders the list. The same merge and the same floor are used on the Riemann hypothesis, Goldbach, twin prime and abc sites, and nobody is placed by hand.</li>
-
-<li><strong>Estimating a missing rank (interpolation)</strong>: a researcher ranked by only one of the pipelines is not given a flat penalty. To estimate a missing rank, we order the whole pool by a pipeline the researcher does appear in, then walk outward to the <strong>two nearest researchers above and the two nearest below</strong> who carry a real rank in the missing pipeline, and average those (up to four) values. One rule protects the scoring: the <code>0.70</code> top weight may only land on a <em>measured</em> rank, so an estimate can support a researcher's score but can never be their headline signal. Estimated ranks show in [square brackets] on the Top 100 table; measured ranks show plain.</li>
-
-<li><strong>Recency weighting</strong>: each paper is weighted by how recent it is, so currently active researchers are favoured over those long inactive, with no hard cutoff. Relative to the current year, a paper from the last five years counts at full weight, one six to ten years old counts at 0.6, one eleven to twenty years old counts at 0.3, and anything older still counts, at 0.1. The weight is applied to each source signal before ranks are formed: the arXiv paper count, the OpenAlex work and citation counts, and the zbMATH document count. Older work is never discarded; it simply contributes less. A paper still counts toward whether a researcher qualifies for a pipeline; recency only changes the order. The arXiv and OpenAlex layers carry a year for every paper, so recency applies in full there. The zbMATH layer does not yet record a per-document year, so its documents are all weighted equally until that field is added.</li>
-
-<li><strong>Hand-curated edits</strong>: an exclusions file removes researchers the automated pipeline surfaced in error (see Audit decisions). The merge does not hand-place any researcher; everyone earns their rank from the pipeline scores.</li>
+<li><strong>arXiv pull</strong>: 15 search terms restricted to the math.NT and math.CO categories. Title-weighting: a match in the paper title counts at full weight, abstract-only at half.</li>
+<li><strong>OpenAlex pull</strong>: phrase queries, author cap of 10 per work to remove physics megapapers. Title-weighting applied.</li>
+<li><strong>zbMATH pull</strong>: documents tagged with the MSC classes 11M26, 11M50.</li>
+<li><strong>Merge and scoring</strong>: weighted order statistic with 70/20/10 on the best, middle, and worst of each researcher's three ranks. Lower combined score ranks higher.</li>
+<li><strong>Estimating a missing rank</strong>: missing ranks are interpolated from the nearest ranked neighbours and shown in [square brackets].</li>
 </ol>
-
-<h2>Audit decisions</h2>
-
-<h3>Excluded</h3>
-<p>A small number of authors surfaced by the automated pipeline are removed by hand. Some work in unrelated fields, for example signal processing, wireless communications, or coding theory, and were pulled in by surname collisions or by the noisy <code>random matrix</code> topic before it was dropped from the OpenAlex queries. A few others are self-published authors whose output is not part of mainstream research. The specific names are kept internal: listing them here would only give them visibility, which is the opposite of the point.</p>
 
 <h2>What's not in this list</h2>
 <ul>
-<li><strong>Researchers without a strong digital footprint.</strong> The pipeline indexes arXiv well and OpenAlex moderately, so figures who publish mainly in journals are undercounted until the zbMATH MSC layer is fully integrated.</li>
-<li><strong>A verdict on importance.</strong> The citation-influence source brings the list closer to what specialists would name than counting papers alone, but it is still a count, not a judgment.</li>
-<li><strong>Adjacent topics.</strong> The list covers the Riemann hypothesis and adjacent problems, so some of the 100 work mainly on related questions (pair correlation of zeros, moments of the zeta function, Dirichlet L-functions, the Selberg class, the random-matrix connection) rather than on the Riemann hypothesis directly. Title-weighting reduces, but does not eliminate, the appearance of researchers whose connection to the hypothesis itself is incidental.</li>
+<li><strong>Researchers without an OpenAlex profile.</strong> The list is biased toward digitally-indexed publication output.</li>
+<li><strong>Subjective importance.</strong> We rank by output, not by depth.</li>
 </ul>
-
-<h2>Sources of error</h2>
-<ul>
-<li><strong>Surname matching is fragile.</strong> Mathematicians with common surnames may be conflated. The pipeline handles the worst cases but misses are possible.</li>
-<li><strong>Citation counts are influenced by adjacent fields.</strong> Riemann-hypothesis work overlaps with random matrix theory, analytic number theory, and mathematical physics, so a researcher whose work bridges those fields may rank higher purely because those fields cite more. The OpenAlex term <code>random matrix</code> in particular pulls in wireless and signal-processing engineers, so it is excluded from the OpenAlex queries.</li>
-<li><strong>Coverage is biased toward digital publishing.</strong> The Riemann hypothesis is a heavily arXiv-based field, which the pipeline indexes well, but some senior figures who publish mainly in journals are undercounted, and the zbMATH MSC layer that corrects for this is still being integrated.</li>
-<li><strong>The Top 100 is not a verdict.</strong> It is a starting point. Use it alongside MathSciNet, your advisor, and your own reading.</li>
-</ul>
-
-<h2>Acknowledgments</h2>
-<p>Data sources: <a href="https://arxiv.org">arXiv</a>, <a href="https://openalex.org">OpenAlex</a>, <a href="https://zbmath.org">zbMATH Open</a>.</p>
 
 </main>
 <footer>
 <p>Maintained by Steve Hubbard (<a href="mailto:admin@wwirh.org">admin@wwirh.org</a>). Data sources: <a href="https://arxiv.org">arXiv</a>, <a href="https://openalex.org">OpenAlex</a>, <a href="https://zbmath.org">zbMATH Open</a>, <a href="https://genealogy.math.ndsu.nodak.edu">Mathematics Genealogy Project</a>.</p>
-<p>Last built December 2026.</p>
+<p>Last built January 2027.</p>
 </footer>
 </body>
 </html>
